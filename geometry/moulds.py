@@ -76,6 +76,14 @@ def load_pods(out):
     pods["control_smooth_ring"] = pg.Pod(p1.D, p1.hole, p1.t_edge, p1.dome, 0, 0, 1)
     pods["crush_test_disc"] = pg.Pod(D=30, hole=0, t_edge=10, dome=0, n=0, a=0, p=1)
     pods["pick_1_rounded_rim"] = dataclasses.replace(p1, rim=2.5)  # stops resting on edge (waves3d.py)
+    # final print set (out/print/), at dried size: >= 26 mm tip to tip, as mix_compare.py writes them
+    for mix, scen, disc in [("A", "A_tip_to_tip", False), ("B", "A_tip_to_tip", True),
+                            ("A", "B_narrowest_25mm", False), ("B", "B_narrowest_25mm", True)]:
+        r = next(r for r in csv.DictReader(open(out / f"ga2_mix{mix}" / scen / "pareto.csv")) if r["pick"] == "1")
+        pod = pg.Pod(*(float(r[k]) for k in ("D", "hole", "t_edge", "dome")), int(r["n"]),
+                     *(float(r[k]) for k in ("a", "p", "rim")))
+        pod = dataclasses.replace(pod, hole=0.0) if disc else pod
+        pods[f"Mix_{mix}{'_disc' if disc else ''}_{scen}"] = pg.scaled(pod, max(1.0, 26.0 / pod.D))
     return pods
 
 

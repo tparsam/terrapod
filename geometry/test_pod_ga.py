@@ -173,6 +173,36 @@ def test_analysis_reports_drying_time_and_wind_stability(tmp_path):
     assert r["ring"]["fan_stayed_pct"] == 50
 
 
+def test_final_print_set_pods_are_valid_datasheet_designs():
+    import moulds
+    from pathlib import Path
+
+    pods = moulds.load_pods(Path(__file__).parent / "out")
+    a, b = pods["Mix_A_A_tip_to_tip"], pods["Mix_B_disc_A_tip_to_tip"]
+    assert abs(a.D - 26.0) < 0.05 and a.hole > 5  # dried size, as in out/print/print.md
+    assert abs(b.D - 26.0) < 0.05 and b.hole == 0
+    assert {"Mix_A_B_narrowest_25mm", "Mix_B_disc_B_narrowest_25mm", "pick_1"} <= set(pods)
+
+
+def test_crack_prediction_includes_solid_disc_pods(tmp_path, monkeypatch):
+    import csv as _csv
+
+    import analyse_tests as at
+    import moulds
+
+    pods = {"crush_test_disc": pg.Pod(30, 0, 10, 0, 0, 0, 1), "disc_pod": pg.Pod(26, 0, 9, 0, 4, 3, 1)}
+    monkeypatch.setattr(moulds, "load_pods", lambda out: pods)
+    path = tmp_path / "d.csv"
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = _csv.DictWriter(fh, fieldnames=at.COLUMNS)
+        w.writeheader()
+        w.writerow({"design": "crush_test_disc", "test": "crush", "diameter_mm": "30", "thickness_mm": "10",
+                    "peak_kg": "5"})
+    at.main([str(path), str(tmp_path)])
+    table = (tmp_path / "test_results.md").read_text(encoding="utf-8")
+    assert "| disc_pod |" in table.split("Crack load and drop estimate")[1]
+
+
 # ---------- up-and-down (pie-crust) waves: geometry, 3D physics, moulds ----------
 
 P1 = pg.Pod(25.02, 6, 7.69, 0.2, 4, 2.98, 0.96)

@@ -17,7 +17,8 @@ Plan on **2 to 3 days**, mostly waiting for pods to dry. The germination trays a
 
 ## 1. Print the moulds
 
-Files are in `geometry/out/moulds/`. Their volumes are listed in `moulds.md`.
+The **final designs** are in `geometry/out/print/` (sizes in `print.md`). The earlier search picks are in
+`geometry/out/moulds/` (volumes in `moulds.md`). For the 24 to 30 Nov test week, see `TEST_WEEK_PLAN.md`.
 
 - Print **each file twice**: the two halves are the same part.
 - Print with the cavity facing up and no supports. Use 0.2 mm layers (0.12 mm for a smoother finish), 3 walls and 20% infill.
@@ -25,12 +26,15 @@ Files are in `geometry/out/moulds/`. Their volumes are listed in `moulds.md`.
 
 | Priority | Mould | Why |
 |---|---|---|
-| Must | `pick_1` | Best all-rounder from the search |
-| Must | `pick_4` | Strongest pick |
-| Must | `ga2/B_narrowest_25mm/pick_1_mould_half.stl` | Backup lead if Nabat measures the **narrowest** width: 27.6 mm tip to tip, 25.7 mm at its narrowest, 5 lobes, 3.5 mm rounded rim |
-| Must | `pick_1_rounded_rim` | Pick 1 with a 2.5 mm rounded outer rim. In the 3D simulation it never came to rest standing on its edge (pick 1 did in 25% of landings) |
-| Must | `control_smooth_ring` | Pick 1 without the lobes. Shows what the lobes actually do |
+| Must | `print/Mix_A_A_tip_to_tip` | Final Mix A ring, 26 mm dried. Datasheet name `Mix_A_A_tip_to_tip` |
+| Must | `print/Mix_B_disc_A_tip_to_tip` | Final Mix B disc, 26 mm dried. Datasheet name `Mix_B_disc_A_tip_to_tip` |
 | Must | `crush_test_disc` | Measures the mix's tensile strength |
+| If Nabat measures the narrowest width | `print/Mix_A_B_narrowest_25mm`, `print/Mix_B_disc_B_narrowest_25mm` | Backups with ≥ 25 mm at the narrowest point |
+| Optional (design history) | `pick_1` | Best all-rounder from the search |
+| Optional (design history) | `pick_4` | Strongest pick |
+| Optional (design history) | `ga2/B_narrowest_25mm/pick_1_mould_half.stl` | Backup lead if Nabat measures the **narrowest** width: 27.6 mm tip to tip, 25.7 mm at its narrowest, 5 lobes, 3.5 mm rounded rim |
+| Optional (design history) | `pick_1_rounded_rim` | Pick 1 with a 2.5 mm rounded outer rim. In the 3D simulation it never came to rest standing on its edge (pick 1 did in 25% of landings) |
+| Optional (design history) | `control_smooth_ring` | Pick 1 without the lobes. Shows what the lobes actually do |
 | Optional | `pick_2`, `pick_3`, `pick_5` | The rest of the trade-off front |
 | Optional | `waves/pick_1_waves_8x1.5mm_top_mould_half.stl` + `_bottom_mould_half.stl` | Your friend's up-and-down pie-crust waves on pick 1. **Print one of each** (the two halves differ). The simulation found no benefit; test it on the ramp and in the fan test to confirm |
 
@@ -64,7 +68,8 @@ appears in the mould file name, for example `pick_1` or `control_smooth_ring`.
 | **tumble** | Weigh 5 pods, put them in the lidded tub and shake at about 2 shakes per second for 5 minutes. Weigh them again. This mimics handling and loading into the drone | `mass_dry_g`, `mass_after_g` |
 | **storage** (with the germination trays) | Coatings can lose their benefit over time (Patagonia, 2025). Make one batch of seeded pods 4 to 8 weeks before the tray test and store them dry, like real pods waiting for the January drop. Tray-test them next to freshly made pods | Germination counts in the tray datasheet (`research.md` §15) |
 | **drying** | Rings and discs have a lot of surface, so they dry fast. Weigh the dry pod, wet it with 10 mL of water on a sand tray in the sun (or under a lamp), then weigh it every few hours. Record the hours until it is back within 5% of its dry weight. Run bare sand with the same water alongside as the comparison | `mass_dry_g`, `dry_hours` |
-| **fan** | Lay the pod flat on a sand tray. Point a household fan on its highest setting at it from 30 cm for 2 minutes. Record `stayed`, `slid` or `rolled`. Note the fan and distance | `result`, `surface` = `sand` |
+| **fan** (wind) | Lay the pod flat on a sand tray. Hold the anemometer at pod height (about 1 cm above the sand) where the pod sits, and note the wind speed. Start with a household fan on high from 30 cm for 2 minutes, then step up: closer, then a hair dryer on cold or a leaf blower, moving it closer until the pod moves. Record `stayed`, `slid` or `rolled` at the fan step, and write the **lowest speed that moved it** in `notes` (for example `moved at 9.5 m/s, slid`). Also note if sand scoured out from under it or covered it | `result`, `surface` = `sand`, `notes` |
+| **flow** (dispenser) | No dispenser spec yet, so use a funnel or cut bottle with an outlet about 1.5× the pod diameter (about 40 mm; match Nabat's outlet once they share it). Pour 15 pods in, let them run out by gravity, 3 runs. Record jams per run, whether discs stacked flat and bridged, and chips or dust left behind. One row per run, using the first pod's id | `result` = `flowed` or `jammed`, `notes` |
 | **soak** | Put the pod on 2 cm of sand in a cup and pour 10 mL of water over it. Every 10 minutes, press a toothpick into the top gently. Record when it goes in 3 mm easily | `soften_min` |
 | **crush** | Wear safety glasses. Stand the sample on its edge on the bathroom scale, between two flat offcuts of wood. Discs go on any edge. Pods go on a lobe tip, the way the model loads them. Press the top board down slowly and steadily, taking about 5 s to failure, while filming the scale's display. Note the highest reading before it cracks. For discs, also measure the diameter and thickness first | `peak_kg`, plus `diameter_mm` and `thickness_mm` for discs |
 | **drop** | Get permission first. Clear the landing zone and post a spotter, with nobody underneath. Drop from **15 m** (about a 5th-floor balcony or stairwell). The rules only say *"UAE desert sites"* and *"variable … soil type"*, so test both desert extremes. **Loose sand:** the 20 cm sand tray, or a real dune. **Firm ground:** a gravel tray, or packed and dampened sand left to dry hard, standing in for gravel plains and crusted flats. Concrete isn't in the brief; use it only as an extra, harder-than-real check. If you can only reach a lower height, write the height in `notes`. If some pods carry real seeds, sow the seeds from dropped pods and from undropped pods side by side in a tray. A 2026 study found drop height affected germination, so check the seeds survive the impact, not just the pod. Grade each pod: `intact`, `cracked` (holds together but has a visible crack) or `broken` (in pieces, or more than 10% of its mass lost) On sand, also measure **how deep the pod sank**: lay a ruler across the sand and measure down to the pod's top surface (0 if it sits on the surface). Pods that end up partly buried do better (Flash Forest found embedded pods beat dropped ones) | `result`, `embed_mm`, `surface` = `sand` or `firm` (or `concrete` for the extra check) |
