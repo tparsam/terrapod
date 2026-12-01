@@ -98,7 +98,7 @@ def main(argv=None):
                   "| design | predicted crack (kg) | measured crack (kg) | survives up to (g) | needs ground give (mm) |",
                   "|---|---|---|---|---|"]
         for d, pod in pods.items():
-            if pod.hole == 0:
+            if d == "crush_test_disc":
                 continue
             pred = tensile * 1000 / pg.squeeze_stress(pod) / pg.G
             meas = res.get(d, {}).get("crush_load_n")

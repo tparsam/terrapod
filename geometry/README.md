@@ -12,6 +12,7 @@ uv run geometry/pod_ga.py --out geometry/out          # 1. search: about 9 minut
 uv run geometry/moulds.py                             # 2. press moulds for the picks and the controls
 # 3. print, press, dry and test the pods: TEST_PROTOCOL.md (2 to 3 days)
 uv run geometry/analyse_tests.py geometry/test_data.csv   # 4. deck numbers, plus a check against the model
+uv run --python 3.11 geometry/digital_twin.py            # simulated bench tests until real ones exist (~15 min)
 uv run geometry/pod_ga.py --density <measured> --cost-per-kg <quoted>   # 5. re-run with real numbers
 uv run --python 3.11 geometry/waves3d.py            # 3D landing test: lobes vs up-and-down rim waves
 uv run --python 3.11 --with pytest --with pymoo --with matplotlib --with "mujoco<3.3" pytest geometry -q   # all checks
@@ -27,6 +28,7 @@ its own, so your system Python is left alone. MuJoCo has no package for this Mac
 | `moulds.py` | Two-part press moulds. Both halves are the same part, aligned by pegs |
 | `waves3d.py` | 3D rigid-body landing test (MuJoCo) of in-plane lobes vs. up-and-down rim waves; writes moulds for the best wavy variant |
 | `analyse_tests.py` | Turns the bench-test datasheet into deck numbers and checks them against the model |
+| `digital_twin.py` | Simulated drop, crush, landing, wind and hopper-flow tests of the final pods, with literature-range inputs (Monte Carlo) |
 | `TEST_PROTOCOL.md` | How to make the pods and run the density, roll, tumble, soak, crush and drop tests |
 | `test_data_template.csv` | Blank datasheet: copy it to `test_data.csv` |
 | `test_pod_ga.py` | The physics checks |
@@ -42,6 +44,7 @@ its own, so your system Python is left alone. MuJoCo has no package for this Mac
 | `pick_N.stl` | The pod shape in mm. Use it to view the pod, or as a master for a silicone mould |
 | `moulds/*_mould_half.stl` | Press moulds. **Print each one twice.** Pod volumes are in `moulds/moulds.md` |
 | `test_results.md` | Written by `analyse_tests.py` |
+| `digital_twin.md` | Written by `digital_twin.py`: simulated results, labelled as such |
 
 ## Shape settings (genes)
 
